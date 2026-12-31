@@ -13,6 +13,8 @@ import remarkDocScope from "./src/remark/remark-doc-scope.js";
 import remarkWrapTables from "./src/remark/remark-wrap-tables.js";
 import rehypeWrapTables from "./src/rehype/rehype-wrap-tables.js";
 
+const guajiAssistantOrigin = process.env.GUAJI_ASSISTANT_ORIGIN?.trim();
+
 const isDev = process.env.NODE_ENV !== "production";
 const resolvedBaseUrl =
   process.env.DOCS_BASE_URL?.trim() || (isDev ? "/" : "/accessories_bmi088_doc/");
@@ -163,7 +165,7 @@ const config = {
       }),
     ],
   ],
-  plugins: ['@d-robotics/docusaurus-plugin-guaji',
+  plugins: [['@d-robotics/docusaurus-plugin-guaji', guajiAssistantOrigin ? { assistantOrigin: guajiAssistantOrigin } : {}],
     require.resolve("./src/plugins/sidebar-scope-config-plugin"),
     [
       "docusaurus-plugin-copy-page-button",
